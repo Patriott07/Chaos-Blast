@@ -30,7 +30,7 @@ public class SliderCarouselScroll : MonoBehaviour, IDragHandler, IEndDragHandler
     public float explodePower = 8f; // Kekuatan ledakan balok huruf
     public Transform locationExplodeTransform;
 
-    private int currentIndex = 0;
+    public int currentIndex = 0;
     private Vector2 originalParentPos;
     private bool isTweening = false;
     private bool isExploded = false; // Lock input jika kata sudah meledak
@@ -48,6 +48,24 @@ public class SliderCarouselScroll : MonoBehaviour, IDragHandler, IEndDragHandler
         UpdateTeksCarousel();
         teksSebelumnnya.text = "";
         slider.onValueChanged.AddListener(OnSliderMoved);
+    }
+
+    void OnEnable()
+    {
+        GameEvents.OnListJawabanChange += ChangeListJawaban;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.OnListJawabanChange -= ChangeListJawaban;
+    }
+
+    void ChangeListJawaban(List<string> j)
+    {
+        listJawaban = j;
+        UpdateTeksCarousel();
+        OnSliderMoved(2);
+        OnSliderMoved(0);
     }
 
     void OnSliderMoved(float value)
@@ -145,16 +163,84 @@ public class SliderCarouselScroll : MonoBehaviour, IDragHandler, IEndDragHandler
         }
     }
 
-    void ExplodeCurrentWord()
+    public void CleaningCanvas()
+    {
+        isTweening = true;
+        isExploded = false;
+        slider.interactable = true;
+
+        Sequence seq = DOTween.Sequence();
+        seq.Join(containerRectTransform.DOScale(Vector3.one, 0.1f));
+        seq.Join(containerCanvasGroup.DOFade(1, 0.1f));
+
+        seq.OnComplete(() =>
+     {
+         containerCanvasGroup.interactable = true;
+         containerCanvasGroup.blocksRaycasts = true;
+     });
+
+        currentIndex = 0;
+        OnSliderMoved(2);
+        OnSliderMoved(0);
+
+        containerRectTransform.DOAnchorPosY(originalParentPos.y, 0.2f).SetEase(Ease.OutBack).OnComplete(() =>
+       {
+           isTweening = false;
+           HUDManager.Instance.fillCountDownImage.color = Color.white;
+       });
+    }
+
+    public void RerollJawaban()
+    {
+        isTweening = true;
+        isExploded = false;
+        slider.interactable = true;
+
+        Sequence seq = DOTween.Sequence();
+        seq.Join(containerRectTransform.DOScale(Vector3.one, 0.1f));
+        seq.Join(containerCanvasGroup.DOFade(1, 0.1f));
+
+        seq.OnComplete(() =>
+        {
+            containerCanvasGroup.interactable = true;
+            containerCanvasGroup.blocksRaycasts = true;
+        });
+
+        currentIndex = 0;
+        OnSliderMoved(2);
+        OnSliderMoved(0);
+
+        containerRectTransform.DOAnchorPosY(originalParentPos.y, 0.2f).SetEase(Ease.OutBack).OnComplete(() =>
+        {
+            isTweening = false;
+        });
+
+    }
+
+    public void SimulateSlide()
+    {
+        OnSliderMoved(2);
+        OnSliderMoved(0);
+    }
+
+    public void ExplodeCurrentWord(bool renderNewBox = true)
     {
         isExploded = true;
         string wordToExplode = listJawaban[currentIndex];
+        GameManager.Instance.currentChooseJawaban = wordToExplode;
+
+        TrueCenterRowLayout layoutGroup = FindObjectOfType<TrueCenterRowLayout>();
+
+        if (renderNewBox)
+            layoutGroup.RenderBoxJawaban(wordToExplode.Length);
 
         // 1. Efek DOTween: Hilangkan container utama dengan cepat (Fade out + Scale Down)
         containerRectTransform.DOScale(Vector3.zero, 0.1f);
         containerCanvasGroup.DOFade(0, 0.1f).OnComplete(() =>
         {
             // Matikan slider biar player ga bisa geser-geser lagi pas huruf berhamburan
+            containerCanvasGroup.interactable = false;
+            containerCanvasGroup.blocksRaycasts = false;
             slider.interactable = false;
         });
 

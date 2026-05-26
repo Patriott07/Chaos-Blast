@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eabfecbc1beee84aab777310d72de89, type: 3}
+  m_Name: Questions
+  m_EditorClassIdentifier: 
+  questions:
+  - pertanyaan: What large farm animal produces milk and makes a "moo" sound?
+    pilihanGanda:
+    - PIG
+    - COW
+    - GOAT
+    jawaban: COW
+  - pertanyaan: What animal can you ride on the farm that makes a "neigh" sound?
+    pilihanGanda:
+    - HORSE
+    - DOG
+    - CAT
+    jawaban: HORSE
+  - pertanyaan: 'What fluffy farm animal makes a "baa" sound? '
+    pilihanGanda:
+    - DOG
+    - HORSE
+    - SHEEP
+    - CAT
+    jawaban: HORSE
+  - pertanyaan: ' What water bird lives on the farm and makes a "quack" sound?'
+    pilihanGanda:
+    - ROOSTER
+    - SWAN
+    - DUCK
+    - CAT
+    jawaban: DUCK
+  - pertanyaan: What farm bird lays eggs and makes a "cluck" sound
+    pilihanGanda:
+    - HEN
+    - TURKEY
+    - OWL
+    - CHICKEN
+    jawaban: HEN
+  - pertanyaan: What do you call a tiny bird that hatches from a hen's egg?
+    pilihanGanda:
+    - BABYGOAT
+    - YELLOWCHICK
+    - LITTLEPIGLET
+    jawaban: YELLOWCHICK
+  - pertanyaan: What action is the farmer doing when putting seeds into the ground?
+    pilihanGanda:
+    - PLANTING
+    - HARVESTING
+    - WATERING
+    jawaban: PLANTING
+  - pertanyaan: What do you put in the soil that eventually grows into a plant?
+    pilihanGanda:
+    - LEAF
+    - STONE
+    - SEED
+    jawaban: SEED
+  - pertanyaan: What large machine does the farmer drive to work in the fields?
+    pilihanGanda:
+    - TRACTOR
+    - CAR
+    - TRUCK
+    jawaban: TRACTOR
+  - pertanyaan: What action is the farmer doing when putting seeds into the ground?
+    pilihanGanda:
+    - WATERING
+    - HARVESTING
+    - PLANTING
+    jawaban: PLANTING
+  - pertanyaan: 'What are the parts of the plant that grow down into the soil to
+      get water? '
+    pilihanGanda:
+    - STEM
+    - ROOTS
+    - BRANCH
+    jawaban: ROOTS
+  - pertanyaan: What is the green part of a plant that grows on the stem?
+    pilihanGanda:
+    - ORANGE
+    - LEAF
+    - POTATO
+    jawaban: LEAF
+  - pertanyaan: 'What orange vegetable grows under the ground? '
+    pilihanGanda:
+    - CARROT
+    - ORANGE
+    - POTATO
+    - CHOCOLATE
+    jawaban: CARROT
+  - pertanyaan: 'What does a bean seed grow into after it is planted in the ground?
+      (2 words) '
+    pilihanGanda:
+    - BEANPLANT
+    - FLOWERBED
+    - TALLTREE
+    jawaban: BEANPLANT
