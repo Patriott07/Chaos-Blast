@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using DG.Tweening;
 
 public class Garden : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class Garden : MonoBehaviour
     public float growthDuration; // Durasi acak (2 - 4 menit)
     public float timeRemaining;
     public bool isHasGetWater;
+    public bool hasBeenFertilized = false;
 
     public SpriteRenderer sp0;
     public SpriteRenderer sp1;
@@ -88,11 +90,19 @@ public class Garden : MonoBehaviour
     {
         currentState = GardenState.Growing;
         isHasGetWater = false;
+        hasBeenFertilized = false; // WAJIB DI-RESET setiap kali tanam baru!
 
-        // sp0.color = new Color32(255, 255, 255, 255);
-        // sp1.color = new Color32(255, 255, 255, 255);
-        // sp2.color = new Color32(255, 255, 255, 255);
-        // sp3.color = new Color32(255, 255, 255, 255);
+        Instantiate(ParticleManager.Instance.Dust_part, transform.position, Quaternion.identity);
+        Camera.main.DOShakeRotation(0.02f, 0.4f, 5);
+
+        AudioManager.Instance.pop.Stop();
+        AudioManager.Instance.pop.pitch = Random.Range(0.95f, 1.05f);
+        AudioManager.Instance.pop.Play();
+
+        sp0.color = new Color32(255, 255, 255, 255);
+        sp1.color = new Color32(255, 255, 255, 255);
+        sp2.color = new Color32(255, 255, 255, 255);
+        sp3.color = new Color32(255, 255, 255, 255);
 
         // Acak durasi antara 2 menit (120s) sampai 4 menit (240s)
         growthDuration = Random.Range(120f, 240f);
@@ -170,6 +180,7 @@ public class Garden : MonoBehaviour
     public IEnumerator GivePupuk()
     {
         if (currentState != GardenState.Growing) yield break;
+        if (hasBeenFertilized) yield break;
 
         // Panggil fungsi hoki-hokian di GameManager
         bool isSuccess = GameManager.Instance.TryUseFertilizer();
@@ -177,6 +188,17 @@ public class Garden : MonoBehaviour
         if (isSuccess)
         {
             // Jika sukses, langsung jebloskan ke state siap panen
+            // GameManager.Instance.totalFertilizers--;
+
+            Instantiate(ParticleManager.Instance.Spark_part, transform.position, Quaternion.identity);
+            Camera.main.DOShakeRotation(0.1f, 0.4f, 5);
+
+            AudioManager.Instance.pupuk.Stop();
+            AudioManager.Instance.pupuk.pitch = Random.Range(0.95f, 1.05f);
+            AudioManager.Instance.pupuk.Play();
+
+            timeRemaining -= 10f;
+            hasBeenFertilized = true; // Langsung kunci!
             isHasGetWater = true;
             yield return new WaitForSeconds(0.6f);
             ToReadyToHarvestState();
@@ -194,13 +216,24 @@ public class Garden : MonoBehaviour
     {
         if (currentState == GardenState.ReadyToHarvest)
         {
-            // Berikan hadiah 1 sampai 3 buah apel secara acak
+            // KUNCI STATE-NYA SEKARANG JUGA!
+            // Mencegah player spam tombol/klik sebelum 0.3 detik selesai
+            currentState = GardenState.Empty;
+
+            AudioManager.Instance.pop.Stop();
+            AudioManager.Instance.pop.pitch = Random.Range(0.95f, 1.05f);
+            AudioManager.Instance.pop.Play();
+
+            Instantiate(ParticleManager.Instance.Apple_part, transform.position, Quaternion.identity);
+            Camera.main.DOShakeRotation(0.08f, 0.4f, 5);
+
             int rewardApple = Random.Range(1, 4);
+            GameManager.Instance.currentScore += Random.Range(20, 40) * rewardApple;
             GameManager.Instance.totalApples += rewardApple;
+            PlayerPrefs.SetInt("count_apple", GameManager.Instance.totalApples);
+            PlayerPrefs.SetInt("score", GameManager.Instance.currentScore);
 
             Debug.Log($"Sukses Harvest! Dapat {rewardApple} Apel. Total Apel: {GameManager.Instance.totalApples}");
-
-            // Kembalikan ke default kosong awal
 
             yield return new WaitForSeconds(0.3f);
             ResetToDefault();

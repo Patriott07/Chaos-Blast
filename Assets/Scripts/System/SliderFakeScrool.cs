@@ -47,7 +47,7 @@ public class SliderCarouselScroll : MonoBehaviour, IDragHandler, IEndDragHandler
 
         UpdateTeksCarousel();
         teksSebelumnnya.text = "";
-        slider.onValueChanged.AddListener(OnSliderMoved);
+        slider.onValueChanged.AddListener(SlideHand);
     }
 
     void OnEnable()
@@ -68,9 +68,20 @@ public class SliderCarouselScroll : MonoBehaviour, IDragHandler, IEndDragHandler
         OnSliderMoved(0);
     }
 
+    void SlideHand(float value)
+    {
+        // play audio
+
+        OnSliderMoved(value);
+    }
+
     void OnSliderMoved(float value)
     {
         if (isTweening || isExploded || value == 1) return;
+
+        AudioManager.Instance.slide.Stop();
+        AudioManager.Instance.slide.pitch = Random.Range(0.95f, 1.05f);
+        AudioManager.Instance.slide.Play();
 
         isTweening = true;
 
@@ -245,7 +256,13 @@ public class SliderCarouselScroll : MonoBehaviour, IDragHandler, IEndDragHandler
         });
 
         // 2. FASE SPAWN BANYAK KEY (Ledakan Huruf)
+        AudioManager.Instance.juice_splash.Stop();
+        AudioManager.Instance.juice_splash.pitch = Random.Range(0.95f, 1.05f);
+        AudioManager.Instance.juice_splash.Play();
+        Camera.main.DOShakeRotation(0.08f, 0.4f, 5);
+
         Vector2 spawnPos = locationExplodeTransform.position;
+        Instantiate(ParticleManager.Instance.Key_part, spawnPos, Quaternion.identity);
         Debug.Log(wordToExplode);
 
         foreach (char letter in wordToExplode)

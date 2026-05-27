@@ -31,7 +31,7 @@ MonoBehaviour:
     - HORSE
     - SHEEP
     - CAT
-    jawaban: HORSE
+    jawaban: SHEEP
   - pertanyaan: ' What water bird lives on the farm and makes a "quack" sound?'
     pilihanGanda:
     - ROOSTER
@@ -103,3 +103,167 @@ MonoBehaviour:
     - FLOWERBED
     - TALLTREE
     jawaban: BEANPLANT
+  - pertanyaan: What white, oval object does a hen lay that a chick grows inside
+      of?
+    pilihanGanda:
+    - ROCK
+    - SEED
+    - EGG
+    jawaban: EGG
+  - pertanyaan: What is the main building on a farm where animals and hay are kept?
+    pilihanGanda:
+    - HOUSE
+    - BARN
+    - GARAGE
+    jawaban: BARN
+  - pertanyaan: What is dried grass used to feed farm animals called?
+    pilihanGanda:
+    - HAY
+    - MUD
+    - WEED
+    jawaban: HAY
+  - pertanyaan: What animal is kept on farms to pollinate plants and make honey?
+    pilihanGanda:
+    - SPIDER
+    - BEE
+    - ANT
+    jawaban: BEE
+  - pertanyaan: What figure made of old clothes and straw is used to keep birds away
+      from crops?
+    pilihanGanda:
+    - SCARECROW
+    - MANNEQUIN
+    - SNOWMAN
+    jawaban: SCARECROW
+  - pertanyaan: What animal has pink color, a snout, a curly tail, and loves to roll
+      in the mud?
+    pilihanGanda:
+    - GOAT
+    - PIG
+    - HORSE
+    jawaban: PIG
+  - pertanyaan: What farm animal provides us with wool to make sweaters?
+    pilihanGanda:
+    - SHEEP
+    - PIG
+    - GOAT
+    jawaban: SHEEP
+  - pertanyaan: What tool is used to dig holes in the soil by hand?
+    pilihanGanda:
+    - WRENCH
+    - HAMMER
+    - SHOVEL
+    jawaban: SHOVEL
+  - pertanyaan: What is the term for a large area of land used for growing crops
+      or keeping animals?
+    pilihanGanda:
+    - BEACH
+    - FIELD
+    - FOREST
+    jawaban: FIELD
+  - pertanyaan: What do you call the hair that covers a sheep's body?
+    pilihanGanda:
+    - SCALES
+    - FEATHERS
+    - WOOL
+    jawaban: WOOL
+  - pertanyaan: What green plant do cows, horses, and sheep naturally eat?
+    pilihanGanda:
+    - FISH
+    - GRASS
+    - MEAT
+    jawaban: GRASS
+  - pertanyaan: What object is placed around a farm to keep animals from running
+      away?
+    pilihanGanda:
+    - FENCE
+    - WALL
+    - DITCH
+    jawaban: FENCE
+  - pertanyaan: What sweet, red fruit grows on trees?
+    pilihanGanda:
+    - GRAPE
+    - APPLE
+    - BANANA
+    jawaban: APPLE
+  - pertanyaan: What farm animal is having a beard and horns?
+    pilihanGanda:
+    - SHEEP
+    - GOAT
+    - PIG
+    jawaban: GOAT
+  - pertanyaan: What footwear do farmers usually wear to keep their feet clean in
+      the mud?
+    pilihanGanda:
+    - SANDALS
+    - SNEAKERS
+    - BOOTS
+    jawaban: BOOTS
+  - pertanyaan: What crop is ground into flour to make bread?
+    pilihanGanda:
+    - RICE
+    - WHEAT
+    - CORN
+    jawaban: WHEAT
+  - pertanyaan: What farm animal goes "neigh" and can be ridden?
+    pilihanGanda:
+    - COW
+    - DONKEY
+    - HORSE
+    jawaban: HORSE
+  - pertanyaan: What container is traditionally used to collect milk from a cow?
+    pilihanGanda:
+    - BOTTLE
+    - BASKET
+    - BUCKET
+    jawaban: BUCKET
+  - pertanyaan: What tool is used to pour water gently over small plants and seeds?
+    pilihanGanda:
+    - BUCKET
+    - HOSE
+    - WATERINGCAN
+    jawaban: WATERINGCAN
+  - pertanyaan: What is added to soil to help plants and crops grow faster and healthier?
+    pilihanGanda:
+    - FERTILIZER
+    - ROCK
+    - SAND
+    jawaban: FERTILIZER
+  - pertanyaan: What do farmers plant in the dirt to grow new crops?
+    pilihanGanda:
+    - LEAVES
+    - SEEDS
+    - ROOTS
+    jawaban: SEEDS
+  - pertanyaan: What large, scissor-like tool is used by farmers to cut the wool
+      off a sheep?
+    pilihanGanda:
+    - KNIFE
+    - SHEARS
+    - SAW
+    jawaban: SHEARS
+  - pertanyaan: What is a strong, adult male cow called?
+    pilihanGanda:
+    - PIG
+    - BULL
+    - CALF
+    jawaban: BULL
+  - pertanyaan: What long, squiggly bug lives in the soil and helps keep the dirt
+      healthy for crops?
+    pilihanGanda:
+    - FLY
+    - SPIDER
+    - EARTHWORM
+    jawaban: EARTHWORM
+  - pertanyaan: What farm animal looks like a small horse with very long ears?
+    pilihanGanda:
+    - SHEEP
+    - GOAT
+    - DONKEY
+    jawaban: DONKEY
+  - pertanyaan: What animal making huge noise on the morning?
+    pilihanGanda:
+    - BEE
+    - FLY
+    - CHICKEN
+    jawaban: CHICKEN

@@ -30,28 +30,63 @@ public class PlayerMovement : MonoBehaviour
     }
     public void StartMove()
     {
-        if(isMove) return;
+        if (isMove) return;
         isMove = true;
         transform.DOKill();
-        transform.position = new Vector2(3f, YPos[0]);
-        sp.flipX = false;
-        transform.DOMoveX(-3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
-        {
-            transform.position = new Vector2(transform.position.x, YPos[1]);
-            sp.flipX = true;
-            transform.DOMoveX(3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
-            {
+        RandMove();
+    }
 
-                transform.position = new Vector2(transform.position.x, YPos[2]);
-                sp.flipX = false;
-                transform.DOMoveX(-3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
+    void RandMove()
+    {
+        int rand = Random.Range(1, 100);
+        if (rand <= 50)
+        {
+        AudioManager.Instance.walk.UnPause();
+            transform.position = new Vector2(3f, YPos[0]);
+            sp.flipX = false;
+            transform.DOMoveX(-3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                transform.position = new Vector2(transform.position.x, YPos[1]);
+                sp.flipX = true;
+                transform.DOMoveX(3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
                 {
-                    isMove = false;
-                    
+
+                    transform.position = new Vector2(transform.position.x, YPos[2]);
+                    sp.flipX = false;
+                    transform.DOMoveX(-3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
+                    {
+                        isMove = false;
+                        AudioManager.Instance.walk.Pause();
+
+                    }).SetDelay(0.5f);
+
                 }).SetDelay(0.5f);
 
             }).SetDelay(0.5f);
+        }
+        else
+        {
+            AudioManager.Instance.walk.UnPause();
+            transform.position = new Vector2(-3f, YPos[0]);
+            sp.flipX = true;
+            transform.DOMoveX(3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                transform.position = new Vector2(transform.position.x, YPos[1]);
+                sp.flipX = false;
+                transform.DOMoveX(-3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
+                {
 
-        }).SetDelay(0.5f);
+                    transform.position = new Vector2(transform.position.x, YPos[2]);
+                    sp.flipX = true;
+                    transform.DOMoveX(3f, 2.5f).SetEase(Ease.Linear).OnComplete(() =>
+                    {
+                        isMove = false;
+                        AudioManager.Instance.walk.Pause();
+
+                    }).SetDelay(0.5f);
+
+                }).SetDelay(0.5f);
+            }).SetDelay(0.5f);
+        }
     }
 }

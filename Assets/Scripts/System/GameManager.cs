@@ -1,6 +1,7 @@
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,9 +11,11 @@ public class GameManager : MonoBehaviour
 
     [Header("Inventory Data")]
     public int totalSeeds = 10;
+    public int currentScore = 0;
     public int totalFertilizers = 5;
     public int totalApples = 0;
 
+    public Light2D globalLight;
 
     private int currentLength = 0; // Mencatat jumlah huruf yang sudah terisi
     private string currentTypedAnswer = ""; // Menampung susunan kata saat ini
@@ -37,6 +40,9 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        currentScore =  PlayerPrefs.GetInt("score", 0);
+        totalApples =  PlayerPrefs.GetInt("count_apple", 0);
+        totalFertilizers =  PlayerPrefs.GetInt("count_fert", 0);
         RenderSoal();
     }
 
@@ -99,12 +105,20 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+
+            AudioManager.Instance.wrong.Stop();
+            AudioManager.Instance.wrong.pitch = Random.Range(0.95f, 1.05f);
+            AudioManager.Instance.wrong.Play();
+            Camera.main.DOShakeRotation(0.08f, 1.2f, 5);
+
             // 2. Ambil koordinat dunia dari kotak target tersebut
             TrueCenterRowLayout layoutGroup = FindObjectOfType<TrueCenterRowLayout>();
             SliderCarouselScroll slider = FindObjectOfType<SliderCarouselScroll>();
             layoutGroup.ClearBoxJawaban();
             currentTypedAnswer = "";
             currentLength = 0;
+
+
 
             if (currentChooseJawaban == jawaban)
             {
@@ -127,7 +141,11 @@ public class GameManager : MonoBehaviour
     {
         // spawn vfx
         // giveeffect to all plants
+
+
+        AudioManager.Instance.rain.UnPause();
         ParticleRain.SetActive(true);
+        globalLight.color = new Color32(82, 74, 74, 255);
         Debug.Log("Dapat Water");
         Garden[] gardens = FindObjectsByType<Garden>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
         foreach (var item in gardens)
@@ -136,13 +154,29 @@ public class GameManager : MonoBehaviour
             yield return new WaitForSeconds(0.005f);
         }
 
-        yield return new WaitForSeconds(8.5f);
+        if (Random.Range(1, 10) > 6)
+        {
+            AudioManager.Instance.storm.Stop();
+            AudioManager.Instance.storm.pitch = Random.Range(0.95f, 1.05f);
+            AudioManager.Instance.storm.Play();
+        }
+
+        yield return new WaitForSeconds(12f);
+        AudioManager.Instance.rain.Pause();
         ParticleRain.SetActive(false);
+        globalLight.color = new Color32(255, 255, 255, 255);
     }
 
     public void GetRandVert()
     {
+
+        AudioManager.Instance.reward.Stop();
+        AudioManager.Instance.reward.pitch = Random.Range(0.95f, 1.05f);
+        AudioManager.Instance.reward.Play();
+
+        StartCoroutine(ParticleManager.Instance.ShowFertForXSecond(0.5f));
         totalFertilizers += Random.Range(3, 5);
+        PlayerPrefs.SetInt("count_fert", totalFertilizers);
         Debug.Log("Dapat Fert");
     }
 
@@ -161,7 +195,11 @@ public class GameManager : MonoBehaviour
     IEnumerator Correct()
     {
         HUDManager.Instance.textQuestion.text = "";
-        GameEvents.OnPlayerGuestTrue?.Invoke(HUDManager.Instance.monitoringValueTimeLeft);
+        GameEvents.OnPlayerGuestTrue?.Invoke(HUDManager.Instance.currentCountdownTime);
+
+        AudioManager.Instance.correct.Stop();
+        AudioManager.Instance.correct.pitch = Random.Range(0.95f, 1.05f);
+        AudioManager.Instance.correct.Play();
 
         HUDManager.Instance.canvasGroupContainerBoxs.alpha = 1f;
         yield return new WaitForSeconds(0.5f);
@@ -182,7 +220,7 @@ public class GameManager : MonoBehaviour
             item.DestroyMe();
         }
 
-        yield return new WaitForSeconds(8f);
+        yield return new WaitForSeconds(11f);
 
         RenderSoal();
         slider.CleaningCanvas();
@@ -194,7 +232,6 @@ public class GameManager : MonoBehaviour
         if (totalFertilizers <= 0) return false;
 
         // Kurangi pupuk terlebih dahulu dari inventory
-        totalFertilizers--;
 
         // Update HUD display lo setelah pupuk berkurang
         // HUDManager.Instance.UpdateHUDTexts(...); 
@@ -203,6 +240,7 @@ public class GameManager : MonoBehaviour
         float roll = Random.Range(1, 101);
         if (roll <= 30f)
         {
+            totalFertilizers--;
             Debug.Log("Hoki Jir! Pupuk berhasil digunakan (30% Chance)!");
             return true;
         }

@@ -7,7 +7,7 @@ using DG.Tweening;
 
 public class HUDManager : MonoBehaviour
 {
-    public TMP_Text textTime, textStatus, textCountFert, textCountApple, textQuestion;
+    public TMP_Text scoreText, textStatus, textCountFert, textCountApple, textQuestion;
     public Image fillDelayImage, fillCountDownImage;
     public CanvasGroup canvasGroupContainerBoxs, canvasGroupTimeOut;
 
@@ -41,6 +41,9 @@ public class HUDManager : MonoBehaviour
     {
         // Pastikan coroutine timer di-stop biar bar-nya ga jalan terus
         if (coroutineTimeQuest != null) StopCoroutine(coroutineTimeQuest);
+
+        GameManager.Instance.currentScore += (int) Mathf.Floor(8 * leftTime);
+        AddScoreJuiceEffect();
 
         // REVISI: Cek dari sisa waktu PALING BANYAK (Jawab super cepat)
         if (leftTime >= 11f)
@@ -90,6 +93,7 @@ public class HUDManager : MonoBehaviour
     {
         // canvasGroupContainerBoxs.alpha = 0;
         canvasGroupContainerBoxs.DOFade(1, 0.3f);
+        currentCountdownTime = countdownDuration;
         // =================================================================
         // FASE 1: DELAY TIME (3 DETIK - BACA SOAL)
         // =================================================================
@@ -122,7 +126,7 @@ public class HUDManager : MonoBehaviour
         // =================================================================
         if (textStatus != null) textStatus.text = "Answer It!";
 
-        currentCountdownTime = countdownDuration;
+        
         while (currentCountdownTime > 0)
         {
             currentCountdownTime -= Time.deltaTime;
@@ -163,6 +167,24 @@ public class HUDManager : MonoBehaviour
         UpdateTimeDisplay();
         textCountApple.text = $"{GameManager.Instance.totalApples}x";
         textCountFert.text = $"{GameManager.Instance.totalFertilizers}x";
+
+        UpdateScoreUI();
+    }
+
+    void UpdateScoreUI()
+    {
+        // "D8" akan otomatis membuat angka 190 menjadi "00000190"
+        scoreText.text = GameManager.Instance.currentScore.ToString("D8");
+    }
+
+    public void AddScoreJuiceEffect()
+    {
+        // currentScore += amount;
+        UpdateScoreUI();
+
+        // Efek "Juicy": Teks membesar sedikit lalu kembali normal saat skor bertambah
+        scoreText.transform.DOKill(); // Matikan animasi sebelumnya kalau player spam
+        scoreText.transform.DOScale(Vector3.one * 1.2f, 0.1f).SetLoops(2, LoopType.Yoyo);
     }
 
 
@@ -185,7 +207,8 @@ public class HUDManager : MonoBehaviour
             min++;
         }
 
+
         // 4. FORMAT VISUAL (MM:SS): Cetak ke textTime agar tampil estetik "00:14" seperti di mockup lo!
-        textTime.text = string.Format("{0:00}:{1:00}", min, sec);
+        // textTime.text = string.Format("{0:00}:{1:00}", min, sec);
     }
 }

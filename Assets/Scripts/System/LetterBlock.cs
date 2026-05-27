@@ -75,7 +75,14 @@ public class LetterBlock : MonoBehaviour, IPointerDownHandler
 
         // 1. Tanya ke Game Manager lo, kolom indeks keberapa yang saat ini kosong
         // (Misal lo punya script GameManager yang mencatat progress jawaban player)
+
+        AudioManager.Instance.pop.Stop();
+        AudioManager.Instance.pop.pitch = Random.Range(0.95f, 1.05f);
+        AudioManager.Instance.pop.Play();
+
         int targetColumnIndex = GameManager.Instance.GetCurrentEmptyColumnIndex();
+        Instantiate(ParticleManager.Instance.Key_part, transform.position, Quaternion.identity);
+        Camera.main.DOShakeRotation(0.05f, 0.95f, 5);
 
         if (targetColumnIndex == -1)
         {
