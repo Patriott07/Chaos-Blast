@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3512888700147908662}
   - component: {fileID: 3928778410007640188}
   - component: {fileID: 5441803978940456917}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Blok Y
   m_TagString: BlockAlfabet
   m_Icon: {fileID: 0}
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: -1050848449
   m_SortingLayer: 1
   m_SortingOrder: 20
-  m_Sprite: {fileID: -3842249395136469715, guid: 868790871ce89bf40bc7d0c9dc85b072, type: 3}
+  m_Sprite: {fileID: -7088040987757363880, guid: 3c6de8dd8cd614b4aa8bc0ba66f93add, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

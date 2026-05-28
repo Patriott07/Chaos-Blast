@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2459989893454964772}
   - component: {fileID: 5377122820874871390}
   - component: {fileID: 6694038408911072711}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Blok L
   m_TagString: BlockAlfabet
   m_Icon: {fileID: 0}
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: -1050848449
   m_SortingLayer: 1
   m_SortingOrder: 20
-  m_Sprite: {fileID: -4671115139676967447, guid: 868790871ce89bf40bc7d0c9dc85b072, type: 3}
+  m_Sprite: {fileID: -1786065944184056463, guid: 3c6de8dd8cd614b4aa8bc0ba66f93add, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -151,8 +151,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.004208207, y: -0.0021041036}
-  m_Radius: 0.3036877
+  m_Offset: {x: 0.044965122, y: 0.05266309}
+  m_Radius: 0.26420435
 --- !u!114 &6694038408911072711
 MonoBehaviour:
   m_ObjectHideFlags: 0
